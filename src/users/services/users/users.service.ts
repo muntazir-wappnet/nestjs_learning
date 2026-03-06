@@ -10,7 +10,9 @@ export class UsersService {
     @InjectRepository(User) private userRepository: Repository<User>,
   ) {}
   fetchUsers() {
-    return this.userRepository.find();
+    return this.userRepository.find({
+      relations: ['profile', 'posts'],
+    });
   }
 
   createUser(userDetails: CreateUserParams) {

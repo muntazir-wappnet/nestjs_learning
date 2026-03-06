@@ -21,7 +21,6 @@ export class ProfilesService {
     if (!user) {
       throw new HttpException('User not found', HttpStatus.BAD_REQUEST);
     }
-    console.log('user', user);
     if (user.profile) {
       throw new HttpException(
         'Profile already exists for this user',
