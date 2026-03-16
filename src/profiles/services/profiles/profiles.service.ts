@@ -13,7 +13,7 @@ export class ProfilesService {
     private userRepository: Repository<User>,
   ) {}
 
-  async createProfile(id: number, createProfileDetails: CreateProfileParams) {
+  async createProfile(id: string, createProfileDetails: CreateProfileParams) {
     const user = await this.userRepository.findOne({
       where: { id },
       relations: ['profile'],

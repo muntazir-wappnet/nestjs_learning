@@ -4,7 +4,7 @@ import {
   Delete,
   Get,
   Param,
-  ParseIntPipe,
+  ParseUUIDPipe,
   Patch,
   Post,
 } from '@nestjs/common';
@@ -22,7 +22,7 @@ export class UsersController {
   }
 
   @Get(':id')
-  async getUserById(@Param('id', ParseIntPipe) id: number) {
+  async getUserById(@Param('id', ParseUUIDPipe) id: string) {
     const user = await this.usersService.getUserById(id);
     return user;
   }
@@ -35,7 +35,7 @@ export class UsersController {
 
   @Patch(':id')
   async updateUserById(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() updateUserDto: UpdateUserDto,
   ) {
     const updatedUser = await this.usersService.updateUserById(
@@ -46,7 +46,7 @@ export class UsersController {
   }
 
   @Delete(':id')
-  async deleteUserById(@Param('id', ParseIntPipe) id: number) {
+  async deleteUserById(@Param('id', ParseUUIDPipe) id: string) {
     await this.usersService.deleteUserById(id);
     return { message: 'User deleted successfully' };
   }

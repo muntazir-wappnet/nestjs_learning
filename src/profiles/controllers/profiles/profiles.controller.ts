@@ -5,6 +5,7 @@ import {
   Get,
   Param,
   ParseIntPipe,
+  ParseUUIDPipe,
   Post,
 } from '@nestjs/common';
 import { CreateUserProfileDto } from 'src/profiles/dtos/CreateProfile.dto';
@@ -21,7 +22,7 @@ export class ProfilesController {
 
   @Post(':id')
   async createProfile(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() createUserProfileDto: CreateUserProfileDto,
   ) {
     const profile = await this.profilesService.createProfile(

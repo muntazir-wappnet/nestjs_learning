@@ -13,7 +13,7 @@ export class PostsService {
     private userRepository: Repository<User>,
   ) {}
 
-  async createPost(id: number, createPostDetails: CreatePostParams) {
+  async createPost(id: string, createPostDetails: CreatePostParams) {
     const user = await this.userRepository.findOneBy({ id });
     if (!user) {
       throw new HttpException('User not found', HttpStatus.BAD_REQUEST);

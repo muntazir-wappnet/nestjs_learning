@@ -1,4 +1,4 @@
-import { Body, Controller, Param, Post } from '@nestjs/common';
+import { Body, Controller, Param, ParseUUIDPipe, Post } from '@nestjs/common';
 import { CreatePostDto } from 'src/posts/dtos/CreatePost.dto';
 import { PostsService } from 'src/posts/services/posts/posts.service';
 
@@ -8,7 +8,7 @@ export class PostsController {
 
   @Post(':id')
   async createPost(
-    @Param('id') id: number,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() createPostDto: CreatePostDto,
   ) {
     const post = await this.postsService.createPost(id, createPostDto);

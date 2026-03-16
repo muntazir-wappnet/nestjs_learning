@@ -23,16 +23,16 @@ export class UsersService {
     return this.userRepository.save(newUser);
   }
 
-  async updateUserById(id: number, updateUserDetails: UpdateUserParams) {
+  async updateUserById(id: string, updateUserDetails: UpdateUserParams) {
     await this.userRepository.update({ id }, { ...updateUserDetails });
     return this.userRepository.findOneBy({ id });
   }
 
-  deleteUserById(id: number) {
+  deleteUserById(id: string) {
     return this.userRepository.delete({ id });
   }
 
-  async getUserById(id: number) {
+  async getUserById(id: string) {
     return this.userRepository.findOne({
       where: { id },
       relations: ['profile'],
